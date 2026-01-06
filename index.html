@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mateen Craft</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#1b1b1b;
+  --muted:#555;
+  --accent:#4fa79a;
+  --accent2:#3a8f7c;
+}
+/* GLOBAL */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{background:var(--bg);color:var(--text);scroll-behavior: smooth;}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(8px);padding:20px 50px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;
+}
+.logo{font-size:30px;font-weight:bold;}
+.logo span{color:var(--accent);}
+nav ul{list-style:none;display:flex;gap:36px;}
+nav ul li a{color:var(--text);text-decoration:none;font-size:16px;}
+nav ul li a:hover{color:var(--accent);}
+
+/* FIXED MID SOCIAL */
+.fixed-social{
+  position:fixed;top:50%;right:10px;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:20px;z-index:1000;
+}
+.fixed-social a{
+  display:flex;align-items:center;justify-content:center;
+  width:60px;height:60px;border-radius:50%;
+  color:#fff;font-size:28px;transition:0.3s;
+}
+.fixed-social a.whatsapp{background:#25D366;}
+.fixed-social a.instagram{background:#E1306C;}
+.fixed-social a:hover{transform:scale(1.2);}
+
+/* STATS */
+.stats{
+  background:var(--accent);color:#fff;
+  display:flex;justify-content:center;gap:50px;padding:20px 0;text-align:center;
+}
+.stat{font-size:20px;font-weight:bold;}
+.stat span{display:block;font-size:36px;margin-bottom:6px;}
+
+/* HERO */
+.hero{min-height:90vh;display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;gap:40px;padding:80px 8%;}
+.hero-text h1{font-size:56px;margin-bottom:20px;}
+.hero-text h1 span{color:var(--accent);}
+.hero-text p{font-size:40px;color:#555;max-width:520px;line-height:1.6;}
+.hero-text button{margin-top:30px;padding:14px 32px;background:var(--accent);border:none;border-radius:30px;color:#fff;font-weight:bold;cursor:pointer;transition:0.3s;}
+.hero-text button:hover{background: var(--accent2);}
+.hero-media img{width: 900px;;max-width:420px;height:auto;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,0.15);transition:0.3s;}
+.hero-media img:hover{transform:scale(1.03);}
+
+/* SERVICES */
+.services-section{padding:60px 8%;text-align:center;background: var(--bg);}
+.services-section h2{font-size:36px;margin-bottom:40px;color: var(--text);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap: 20px;}
+.service-card{
+  background:#f9f9f9;padding:20px;border-radius:15px;
+  transform:translateY(50px);opacity:0;transition: transform 0.6s ease, opacity 0.6s ease;
+  display:flex;flex-direction:column;align-items:center;
+}
+.service-card.show{transform:translateY(0);opacity:1;}
+.service-card img{width:250px;height:150px;border-radius:15px;margin-bottom:15px;background:#ddd;}
+.service-card h3{margin-bottom:10px;color:var(--accent);}
+.service-card p{font-size:16px;color:#555;text-align:center;line-height:1.5;}
+.view-btn{margin-top:30px;padding:15px 30px;font-size:1rem;font-weight:bold;color:#fff;background: var(--accent);border:none;border-radius:50px;cursor:pointer;transition:0.3s;}
+.view-btn:hover{background: var(--accent2);transform: scale(1.05);}
+.secondary-services{margin-top:50px;display:grid;grid-template-columns:repeat(auto-fit, minmax(220px,1fr));gap:20px;max-height:0;overflow:hidden;opacity:0;transition: all 0.5s ease;}
+.secondary-services.show{max-height:1000px;opacity:1;}
+
+/* PORTFOLIO */
+.portfolio-section{padding:60px 8%;text-align:center;}
+.portfolio-section h2{font-size:36px;margin-bottom:40px;}
+.portfolio-btns{margin-bottom:30px;}
+.portfolio-btns button{padding:10px 20px;margin:0 10px;font-size:16px;border:none;border-radius:30px;cursor:pointer;background: var(--accent);color:#fff;transition:0.3s;}
+.portfolio-btns button:hover{background: var(--accent2);}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px,1fr));gap:20px;}
+.portfolio-card{background:#f9f9f9;border-radius:12px;overflow:hidden;cursor:pointer;transition:0.3s;}
+.portfolio-card:hover{transform:scale(1.03);}
+.portfolio-card img{width:100%;display:block;object-fit:cover;}
+#shortVideos .portfolio-card img{aspect-ratio:9/16;}
+#longVideos .portfolio-card img{aspect-ratio:16/9;}
+
+/* TOOLS */
+.tools-section{padding:90px 8%;background:#ffffff;text-align:center;}
+.section-title{font-size:48px;margin-bottom:60px;font-weight:800;}
+.section-title span{color:var(--accent);}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;}
+.tool-card{background:#fff;padding:35px 25px;border-radius:22px;box-shadow:0 10px 35px rgba(0,0,0,0.08);transition:0.4s ease;position:relative;overflow:hidden;transform:translateY(50px);opacity:0;}
+.tool-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top,rgba(79,167,154,0.25),transparent 65%);opacity:0;transition:0.4s;}
+.tool-card:hover::before{opacity:1;}
+.tool-card:hover{transform:translateY(-12px) scale(1.03);box-shadow:0 22px 55px rgba(79,167,154,0.25);}
+.tool-card i{font-size:42px;color:var(--accent);margin-bottom:18px;}
+.tool-card h3{font-size:22px;margin-bottom:10px;}
+.tool-card p{font-size:15px;color:#555;line-height:1.6;}
+
+/* PRICING */
+.pricing-section{padding:80px 8%;background:#f9f9f9;text-align:center;}
+.pricing-section h2{font-size:36px;margin-bottom:50px;}
+.pricing-section h2 span{color:var(--accent);}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.pricing-card{background:#fff;padding:30px;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.08);transform:translateY(50px);opacity:0;transition:0.6s;}
+.pricing-card h3{font-size:24px;margin-bottom:15px;color:var(--accent);}
+.pricing-card p{font-size:16px;margin-bottom:10px;}
+.pricing-card button{padding:12px 25px;border:none;background:var(--accent);color:#fff;font-weight:bold;border-radius:30px;cursor:pointer;transition:0.3s;}
+.pricing-card button:hover{background:var(--accent2);transform:scale(1.05);}
+
+/* TESTIMONIALS */
+.testimonials-section{padding:90px 8%;text-align:center;background:#fff;}
+.testimonials-section h2{font-size:36px;margin-bottom:50px;}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;}
+.testimonial-card{background:#f9f9f9;padding:25px;border-radius:20px;text-align:left;position:relative;overflow:hidden;transform:translateX(-50px);opacity:0;transition:0.6s;}
+.testimonial-card img{width:60px;height:60px;border-radius:50%;float:left;margin-right:15px;}
+.testimonial-card h3{margin-bottom:5px;color:var(--accent);}
+.testimonial-card p{font-size:15px;color:#555;line-height:1.6;margin-top:10px;}
+
+/* LOGIN */
+.login-section{padding:90px 8%;text-align:center;background:#f9f9f9;}
+.login-section h2{font-size:36px;margin-bottom:40px;}
+.login-form{max-width:400px;margin:auto;display:flex;flex-direction:column;gap:20px;}
+.login-form input{padding:12px 15px;border-radius:10px;border:1px solid #ccc;font-size:16px;}
+.login-form button{padding:12px 25px;border:none;background:var(--accent);color:#fff;font-weight:bold;border-radius:30px;cursor:pointer;transition:0.3s;}
+.login-form button:hover{background:var(--accent2);}
+
+/* CONTACT & MAP */
+.contact-section{padding:90px 8%;text-align:center;background:#f2f2f2;}
+.contact-section h2{font-size:36px;margin-bottom:40px;}
+.contact-section p{margin-bottom:10px;font-size:18px;}
+.contact-section a{color:var(--accent);text-decoration:none;}
+.map-container{margin-top:30px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+.map-container iframe{width:100%;height:400px;border:0;}
+
+/* WHATSAPP POPUP */
+#whatsappModal{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  background:#25D366;color:#fff;padding:25px 40px;
+  border-radius:15px;font-size:18px;font-weight:bold;
+  display:none;z-index:2000;cursor:pointer;
+  box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+.whatsapp-btn{
+  background: #25D366;color:#fff;border:none;
+  padding:12px 25px;border-radius:30px;
+  cursor:pointer;font-weight:bold;transition:0.3s;
+}
+.whatsapp-btn:hover{background:#1ebe57;transform: scale(1.05);}
+#getStartedBtn{background: var(--accent);}
+#getStartedBtn:hover{background: var(--accent2);}
+
+/* FOOTER */
+footer{background:#111; color:#fff; padding:60px 8%; text-align:center;}
+footer a{color:#fff; text-decoration:none;}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Mateen <span>Craft</span></div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#login">Login</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- MID SOCIAL -->
+<div class="fixed-social">
+  <a href="https://wa.me/923164325567" target="_blank" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="https://www.instagram.com/mateencrafts" target="_blank" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat"><span id="projects">0</span> 300+ Projects Completed</div>
+  <div class="stat"><span id="ongoing">0</span> 50+ Ongoing Projects</div>
+  <div class="stat"><span id="trusted">0</span> 100+ Trusted Clients</div>
+</section>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Modern <span>Video Editing</span></h1>
+    <p>Clean, cinematic aur high-quality edits jo Instagram, TikTok aur YouTube par naturally stand out karein.</p>
+    <button id="getStartedBtn" class="whatsapp-btn" data-number="+923164325567">Get Started</button>
+  </div>
+  <div class="hero-media">
+    <img src="https://s.studiobinder.com/wp-content/uploads/2015/05/Post-Production-Workflow-with-Larry-Jordan-Header-Image-StudioBinder.jpg" alt="Video Editing">
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <h2>Our Premium Services</h2>
+  <div class="services-grid">
+    <div class="service-card"><img src="https://tse2.mm.bing.net/th/id/OIP.7ylQ2KSp2xQpTN3EUDw_cAHaDK?pid=Api&P=0&h=220" alt=""><h3>Short-Form Video Editing</h3><p>Reels, TikTok, Shorts – quick & engaging edits.</p></div>
+    <div class="service-card"><img src="https://i.ytimg.com/vi/Zf2jQm8xA_I/maxresdefault.jpg" alt=""><h3>YouTube Video Editing</h3><p>Professional edits to increase retention and grow your channel.</p></div>
+    <div class="service-card"><img src="https://gumletblog.gumlet.io/learn/2024/05/Video-Storyboard.png" alt=""><h3>Talking Head Videos</h3><p>Dynamic and clean edits for presenter-driven videos.</p></div>
+    <div class="service-card"><img src="https://megainterview.com/wp-content/uploads/2023/03/What-Does-a-Broadcast-Journalist-Do.jpeg" alt=""><h3>Podcast Editing</h3><p>Crystal-clear audio editing and polished video formats.</p></div>
+    <div class="service-card"><img src="https://p16-capcut-cms-sg.ibyteimg.com/tos-alisg-i-6rr7idwo9f-sg/1737533436588.1168~tplv-6rr7idwo9f-image.image" alt=""><h3>Ads / UGC Editing</h3><p>Engaging advertisements and user-generated content editing.</p></div>
+    <div class="service-card"><img src="https://tse4.mm.bing.net/th/id/OIP.3FWxBPySMsCCJ-D_QxYH1wHaD8?pid=Api&P=0&h=220" alt=""><h3>Motion Graphics / Subtitles</h3><p>Animated text, subtitles, and motion graphics for captivating videos.</p></div>
+  </div>
+  <button class="view-btn" id="viewServicesBtn">View All Services</button>
+  <div class="secondary-services" id="secondaryServices">
+    <div class=""><img src="" alt=""><h3>Instagram Video Strategy</h3><p>Custom video formats to boost Instagram reach and engagement.</p></div>
+    <div class="service-card"><img src="https://tse2.mm.bing.net/th/id/OIP.5xWQnRg0u7tpfzw7lGyOxgHaEK?pid=Api&P=0&h=220" alt=""><h3>Facebook Ads Editing</h3><p>Optimized ad edits to increase click-through and conversion.</p></div>
+    <div class="service-card"><img src="https://images.wondershare.com/filmora/article-images/slow-motion-video-fx-editor.jpg" alt=""><h3>Advanced Motion Graphics</h3><p>Professional animation for branding and storytelling.</p></div>
+    <div class="service-card"><img src="https://tse4.mm.bing.net/th/id/OIP.-_zcAA9sCXp2dkODsAYvpwHaEK?pid=Api&P=0&h=220" alt=""><h3>Video SEO & Thumbnails</h3><p>Improved discoverability with catchy thumbnails and optimized edits.</p></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section" id="portfolio">
+  <h2>Our Portfolio</h2>
+  <div class="portfolio-btns">
+    <button id="longBtn">Long Videos</button>
+    <button id="shortBtn">Short Videos</button>
+  </div>
+
+  <div class="portfolio-grid" id="longVideos">
+    <a class="portfolio-card" href="#"><img src="https://tse1.mm.bing.net/th/id/OVP.Xk5rE_vFS3zW3MhOKS-svgHgFo?pid=Api&h=360&w=480&c=7&rs=1" alt="Long 1"><p>Long Video 1</p></a>
+    <a class="portfolio-card" href="#"><img src="https://tse1.mm.bing.net/th/id/OVP.EiVERQzv-wqb3651tZcqnwHgFo?pid=Api&h=360&w=480&c=7&rs=1" alt="Long 2"><p>Long Video 2</p></a>
+  </div>
+
+  <div class="portfolio-grid" id="shortVideos" style="display:none;">
+    <a class="portfolio-card" href="#"><img src="https://tse4.mm.bing.net/th/id/OVP.YBOh2Ubvl5BUee45J2nbCwEkII?pid=Api&h=520&w=292&c=7&rs=1" alt="Short 1"><p>Short Video 1</p></a>
+    <a class="portfolio-card" href="#"><img src="https://tse3.mm.bing.net/th/id/OVP.whvXgKNhl-d5Qmk5eDx1awEkII?pid=Api&h=520&w=292&c=7&rs=1" alt="Short 2"><p>Short Video 2</p></a>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section" id="tools">
+  <h2 class="section-title">Tools & <span>Expertise</span></h2>
+  <div class="tools-grid">
+    <div class="tool-card"><i class="fa-solid fa-video"></i><h3>Premiere Pro</h3><p>Professional timeline editing, clean cuts & cinematic flow.</p></div>
+    <div class="tool-card"><i class="fa-solid fa-bolt"></i><h3>After Effects</h3><p>Advanced motion graphics, effects & smooth transitions.</p></div>
+    <div class="tool-card"><i class="fa-solid fa-film"></i><h3>Final Cut Pro</h3><p>Fast and optimized editing for premium quality videos.</p></div>
+    <div class="tool-card"><i class="fa-solid fa-mobile-screen"></i><h3>CapCut Pro</h3><p>High-performing Reels, TikTok & YouTube Shorts editing.</p></div>
+    <div class="tool-card"><i class="fa-solid fa-wand-magic-sparkles"></i><h3>Motion Graphics</h3><p>Animated text, lower thirds & visual enhancements.</p></div>
+    <div class="tool-card"><i class="fa-solid fa-book-open"></i><h3>Storytelling</h3><p>Engaging narratives that keep viewers hooked.</p></div>
+    <div class="tool-card"><i class="fa-solid fa-chart-line"></i><h3>Retention Editing</h3><p>Edits designed to boost watch-time & engagement.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <h2>Pricing <span>Plans</span></h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>Short Form Reels</h3>
+      <p>Per Video: $25 - $100</p>
+      <p>Package: $999 for 30 videos</p>
+      <button class="whatsapp-btn" data-number="+923164325567">Book Now</button>
+    </div>
+    <div class="pricing-card">
+      <h3>Long Form Videos</h3>
+      <p>Per Minute: $25</p>
+      <p>Package: $1000 for 4 videos</p>
+      <button class="whatsapp-btn" data-number="+923164325567">Book Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <h2>Client <span>Testimonials</span></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card"><img src="https://static.vecteezy.com/system/resources/previews/025/474/309/non_2x/portrait-of-a-professional-woman-in-a-suit-business-woman-standing-in-an-office-ai-generated-photo.jpg" alt="Client"><h3>Emily R.</h3><p>Marketing Agency</p><p>"I love Mateen Craft! Their edits boosted our engagement massively."</p></div>
+    <div class="testimonial-card"><img src="https://static.vecteezy.com/system/resources/previews/024/354/252/non_2x/businessman-isolated-illustration-ai-generative-free-photo.jpg" alt="Client"><h3>John D.</h3><p>Content Creator</p><p>"Highly professional, timely edits, and amazing storytelling."</p></div>
+    <div class="testimonial-card"><img src="https://tse3.mm.bing.net/th/id/OIP._SgFfooZWNlI9t3z8oi1QAHaFo?pid=Api&P=0&h=220" alt="Client"><h3>Sarah K.</h3><p>Brand Manager</p><p>"Their motion graphics and reels completely transformed our social media presence."</p></div>
+    <div class="testimonial-card"><img src="https://thumbs.dreamstime.com/b/smiling-busy-mature-business-man-woman-professional-corporate-executive-leaders-managers-discussing-digital-strategy-using-287759484.jpg" alt="Client"><h3>Mike T.</h3><p>Video Producer</p><p>"Top-notch editing quality, very satisfied with every project."</p></div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section class="login-section" id="login">
+  <h2>Login</h2>
+  <form class="login-form" onsubmit="loginForm(event)">
+    <input type="text" placeholder="Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="password" placeholder="Password" required>
+    <button type="submit" class="whatsapp-btn" data-number="+923164325567">Login</button>
+  </form>
+</section>
+
+<!-- CONTACT & MAP -->
+<section class="contact-section" id="contact">
+  <h2>Contact & Location</h2>
+  <p>Phone: <a href="tel:+923164325567">+92 316 4325567</a></p>
+  <p>Email: <a href="mailto:mateenshabbir909@gmail.com">mateenshabbir909@gmail.com</a></p>
+  <button id="contactBtn" class="whatsapp-btn" data-number="+923164325567">Contact Us</button>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps?q=Lahore,Pakistan&output=embed"></iframe>
+  </div>
+</section>
+
+<!-- WHATSAPP MODAL -->
+<div id="whatsappModal">Open with WhatsApp</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px; max-width:1200px; margin:auto;">
+    <div style="flex:1; min-width:250px;">
+      <h2 style="font-size:28px; margin-bottom:20px;">Mateen <span style="color:#4fa79a;">Craft</span></h2>
+      <p>Professional video editing services for Instagram, TikTok, YouTube, and more. High-quality edits, motion graphics, and storytelling to boost your content.</p>
+    </div>
+    <div style="flex:1; min-width:250px;">
+      <h3 style="margin-bottom:15px;">Contact Info</h3>
+      <p><i class="fa-solid fa-phone" style="margin-right:10px; color:#4fa79a;"></i> <a href="tel:+923164325567">+92 316 4325567</a></p>
+      <p><i class="fa-solid fa-envelope" style="margin-right:10px; color:#4fa79a;"></i> <a href="mailto:mateenshabbir909@gmail.com">mateenshabbir909@gmail.com</a></p>
+      <p><i class="fa-solid fa-location-dot" style="margin-right:10px; color:#4fa79a;"></i> Lahore, Pakistan</p>
+    </div>
+    <div style="flex:1; min-width:250px;">
+      <h3 style="margin-bottom:15px;">Follow Us</h3>
+      <div style="display:flex; gap:15px; font-size:24px;">
+        <a href="https://wa.me/923164325567" target="_blank" style="color:#25D366;"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/mateencrafts" target="_blank" style="color:#E1306C;"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPYRIGHT -->
+  <div style="border-top:1px solid #333; margin-top:40px; padding-top:20px; font-size:14px; color:#aaa;">
+    &copy; 2026 Mateen Craft. All Rights Reserved. Designed & Developed by Mateen Craft.
+  </div>
+</footer>
+
+<script>
+// COUNTERS
+function animateCounter(id,target){
+  let el=document.getElementById(id);
+  let count=0; let step=Math.ceil(target/200);
+  let interval=setInterval(()=>{count+=step;if(count>=target){count=target; clearInterval(interval);} el.innerText=count;},10);
+}
+animateCounter('projects',300);
+animateCounter('ongoing',50);
+animateCounter('trusted',100);
+
+// SERVICE CARDS
+const serviceCards=document.querySelectorAll('.service-card');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');}});},{threshold:0.1});
+serviceCards.forEach(card=>observer.observe(card));
+
+// TOGGLE SECONDARY SERVICES
+const viewBtn=document.getElementById('viewServicesBtn');
+const secondary=document.getElementById('secondaryServices');
+viewBtn.addEventListener('click',()=>{secondary.classList.toggle('show'); viewBtn.textContent=secondary.classList.contains('show')?'Hide Services':'View All Services';});
+
+// PORTFOLIO TOGGLE
+const shortBtn=document.getElementById('shortBtn');
+const longBtn=document.getElementById('longBtn');
+const shortVideos=document.getElementById('shortVideos');
+const longVideos=document.getElementById('longVideos');
+longBtn.addEventListener('click',()=>{longVideos.style.display='grid'; shortVideos.style.display='none';});
+shortBtn.addEventListener('click',()=>{shortVideos.style.display='grid'; longVideos.style.display='none';});
+
+// TOOLS ANIMATION
+const toolCards=document.querySelectorAll('.tool-card');
+const toolObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity="1"; entry.target.style.transform="translateY(0)";}});},{threshold:0.2});
+toolCards.forEach(card=>toolObserver.observe(card));
+
+// PRICING ANIMATION
+const pricingCards=document.querySelectorAll('.pricing-card');
+const pricingObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity="1"; entry.target.style.transform="translateY(0)";}});},{threshold:0.2});
+pricingCards.forEach(card=>pricingObserver.observe(card));
+
+// TESTIMONIALS ANIMATION
+const testimonialCards=document.querySelectorAll('.testimonial-card');
+const testiObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity="1"; entry.target.style.transform="translateX(0)";}});},{threshold:0.2});
+testimonialCards.forEach(card=>testiObserver.observe(card));
+
+// LOGIN
+function loginForm(e){
+  e.preventDefault();
+  alert('You successfully logged in!');
+  e.target.reset();
+}
+
+// WHATSAPP MODAL
+const whatsappBtns = document.querySelectorAll('.whatsapp-btn');
+const modal = document.getElementById('whatsappModal');
+whatsappBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const number = btn.getAttribute('data-number');
+    modal.style.display = 'block';
+    modal.onclick = ()=> {
+      window.open(`https://wa.me/${number.replace(/\D/g,'')}`,'_blank');
+      modal.style.display = 'none';
+    }
+    setTimeout(()=>{modal.style.display='none';},3000);
+  });
+});
+</script>
+
+</body>
+</html>
